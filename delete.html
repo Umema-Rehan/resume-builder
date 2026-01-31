@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">ResumeBuilder</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Add Resume</a></li>
+    <li><a href="view.html">View</a></li>
+    <li><a href="edit.html">Edit</a></li>
+    <li><a href="delete.html">Delete</a></li>
+    <li><a href="#" onclick="downloadPDF()">Download PDF</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="signup.html">Signup</a></li>
+  </ul>
+</nav>
+
+<!-- DELETE RESUME SECTION -->
+<section class="delete-section">
+  <div class="delete-container">
+    <h1><i class="fas fa-trash-alt"></i> Delete Resume</h1>
+    <p class="delete-subtitle">Select and delete your saved resumes</p>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search resumes by name, email, or title..." class="search-input">
+      <button onclick="searchResumes()" class="search-btn">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+    
+    <!-- Resume List -->
+    <div class="resume-list-container">
+      <h3>Your Saved Resumes</h3>
+      <p id="resumeCount">Loading resumes...</p>
+      
+      <div class="resume-list" id="resumeList">
+        <!-- Resumes will be dynamically loaded here -->
+        <div class="no-resumes" id="noResumes">
+          <i class="fas fa-file-alt"></i>
+          <p>No resumes found. Create a resume first!</p>
+          <a href="index.html" class="btn primary">Create Resume</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bulk Actions -->
+    <div class="bulk-actions">
+      <div class="select-all">
+        <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+        <label for="selectAll">Select All</label>
+      </div>
+      <button onclick="deleteSelected()" class="btn danger">
+        <i class="fas fa-trash"></i> Delete Selected
+      </button>
+      <button onclick="clearSelection()" class="btn secondary">
+        <i class="fas fa-times"></i> Clear Selection
+      </button>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-header">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h2>Confirm Deletion</h2>
+        </div>
+        <div class="modal-body">
+          <p id="deleteMessage">Are you sure you want to delete the selected resume(s)?</p>
+          <p class="warning-text">
+            <i class="fas fa-exclamation-circle"></i>
+            This action cannot be undone. All data will be permanently deleted.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button onclick="closeModal()" class="btn secondary">Cancel</button>
+          <button onclick="confirmDelete()" class="btn danger">
+            <i class="fas fa-trash"></i> Delete Permanently
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Success Toast -->
+    <div id="successToast" class="toast">
+      <div class="toast-content">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Resume deleted successfully!</span>
+      </div>
+      <button class="toast-close" onclick="hideToast()">&times;</button>
+    </div>
+  </div>
+</section>
+
+<script src="js/delete.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Resume</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <i class="fas fa-file-alt"></i> ResumeBuilder
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Add Resume</a></li>
+    <li><a href="view.html" >View</a></li>
+    <li><a href="edit.html" style="background: rgba(255, 255, 255, 0.2);">Edit</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="signup.html">Signup</a></li>
+     <li><a href="index.html">Home </a></li>
+  </ul>
+</nav>
+
+
+<!-- EDIT RESUME SECTION -->
+<section class="edit-section">
+  <div class="edit-container">
+    <!-- Header with Back Button -->
+    <div class="edit-header">
+      <a href="view.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Resumes
+      </a>
+      <h1><i class="fas fa-edit"></i> Edit Resume</h1>
+      <p class="edit-subtitle">Update your resume information and preview changes in real-time</p>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="edit-content">
+      <!-- Left Side: Form -->
+      <div class="edit-form-container">
+        <form id="resumeForm" class="edit-form">
+          <!-- Resume Selection -->
+          <div class="form-section">
+            <h3><i class="fas fa-file-alt"></i> Select Resume to Edit</h3>
+            <div class="form-group">
+              <label for="resumeSelect">Choose Resume</label>
+              <select id="resumeSelect" class="form-select" onchange="loadResumeData()">
+                <option value="">-- Select a resume --</option>
+                <!-- Options will be populated by JavaScript -->
+              </select>
+              <p class="form-hint">Select a resume to load its data for editing</p>
+            </div>
+          </div>
+          
+          <!-- Personal Information -->
+          <div class="form-section">
+            <h3><i class="fas fa-user"></i> Personal Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" class="form-input" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="jobTitle">Job Title *</label>
+                <input type="text" id="jobTitle" class="form-input" required placeholder="Software Engineer">
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" class="form-input" required placeholder="john@example.com">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567">
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" class="form-input" placeholder="San Francisco, CA">
+              </div>
+              <div class="form-group">
+                <label for="website">Website/Portfolio</label>
+                <input type="url" id="website" class="form-input" placeholder="https://yourwebsite.com">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="summary">Professional Summary</label>
+              <textarea id="summary" class="form-textarea" rows="4" placeholder="Briefly describe your professional background, skills, and career objectives..."></textarea>
+            </div>
+          </div>
+          
+          <!-- Work Experience -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+              <button type="button" class="btn secondary" onclick="addExperience()">
+                <i class="fas fa-plus"></i> Add Experience
+              </button>
+            </div>
+            <div id="experienceContainer">
+              <!-- Experience items will be added here -->
+            </div>
+          </div>
+          
+          <!-- Education -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+              <button type="button" class="btn secondary" onclick="addEducation()">
+                <i class="fas fa-plus"></i> Add Education
+              </button>
+            </div>
+            <div id="educationContainer">
+              <!-- Education items will be added here -->
+            </div>
+          </div>
+          
+          <!-- Skills -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3><i class="fas fa-code"></i> Skills</h3>
+              <button type="button" class="btn secondary" onclick="addSkill()">
+                <i class="fas fa-plus"></i> Add Skill
+              </button>
+            </div>
+            <div class="form-group">
+              <label>Enter skills (comma separated or one per line)</label>
+              <textarea id="skills" class="form-textarea" rows="4" placeholder="JavaScript, React, Node.js, Python, UI/UX Design..."></textarea>
+            </div>
+          </div>
+          
+         
+<script src="js/app.js"></script>
+</body>
+</html>
